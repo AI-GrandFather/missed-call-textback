@@ -1,0 +1,38 @@
+{
+  "name": "missed-call-textback",
+  "version": "0.1.0",
+  "description": "Text back every missed call. One Twilio Function: no server, no monthly software. Rings your phone first, and voicemail can never count as an answer.",
+  "main": "function.js",
+  "files": [
+    "function.js"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "cp function.js docs/function.txt"
+  },
+  "keywords": [
+    "twilio",
+    "missed-call",
+    "text-back",
+    "sms",
+    "small-business",
+    "twilio-functions",
+    "call-forwarding",
+    "voicemail",
+    "lead-recovery"
+  ],
+  "author": "Mian Muhammad Athar <athar@atharbuilds.com> (https://atharbuilds.com)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AI-GrandFather/missed-call-textback.git"
+  },
+  "homepage": "https://ai-grandfather.github.io/missed-call-textback/",
+  "bugs": "https://github.com/AI-GrandFather/missed-call-textback/issues",
+  "devDependencies": {
+    "twilio": "^6.4.1"
+  }
+}

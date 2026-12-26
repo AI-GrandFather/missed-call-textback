@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Missed-call text-back for your own Twilio number, free</title>
+<meta name="description" content="Text back every missed call. Fill in this form, copy the code into Twilio, done. No server and no monthly software. Free and open source.">
+<meta property="og:title" content="Text back every missed call">
+<meta property="og:description" content="Fill in a form, copy the code into Twilio, done. No server, no monthly software.">
+<meta property="og:image" content="https://ai-grandfather.github.io/missed-call-textback/screenshot.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171310" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="./" aria-label="missed-call-textback"><img src="icon.svg" alt="" width="28" height="28"><span>missed-call-textback</span></a><nav><a href="https://github.com/AI-GrandFather/missed-call-textback">GitHub</a><a href="https://atharbuilds.com/ringback-ai/">Set it up for me</a></nav></header>
+<main>
+  <h1>Miss a call. They get a text right away.</h1>
+  <p class="lead">For shops that can’t always pick up. Fill this in, copy the code into your own Twilio account, and you are done. No server and no monthly software.</p>
+  <div class="maker">
+    <form id="form" autocomplete="off">
+      <div class="pair"><label>Business name<input id="business" value="Summit Air & Heating" maxlength="60"></label><label>Your cell phone<input id="ownerPhone" type="tel" placeholder="(512) 555-0100"></label></div>
+      <fieldset><legend>How do calls arrive?</legend>
+        <label class="choice"><input type="radio" name="ring" value="yes" checked><span>Customers call the Twilio number<small>It rings your cell first, and you press 1 to answer.</small></span></label>
+        <label class="choice"><input type="radio" name="ring" value="no"><span>I keep my number and forward missed calls<small>Your phone company sends calls here when you don’t pick up.</small></span></label></fieldset>
+      <label>Text when you are open<textarea id="openText" maxlength="320">Hi, this is {business}. Sorry we missed your call! What can we help you with?</textarea></label>
+      <label>Text when you are closed<textarea id="closedText" maxlength="320">Hi, this is {business}. We are closed right now, but tell us what you need and we will call you back first thing.</textarea></label>
+      <fieldset><legend>When are you open?</legend><div class="days" id="days"></div></fieldset>
+      <label>Time zone<select id="timeZone"><option value="America/New_York">Eastern</option><option value="America/Chicago" selected>Central</option><option value="America/Denver">Mountain</option><option value="America/Phoenix">Arizona</option><option value="America/Los_Angeles">Pacific</option><option value="America/Anchorage">Alaska</option><option value="Pacific/Honolulu">Hawaii</option></select></label>
+    </form>
+    <aside class="phone" aria-label="What your customer sees"><h2 id="who"></h2><p class="dim">What your customer sees</p>
+      <p class="when">Missed call, open</p><p class="bubble" id="openBubble"></p><p class="bubble mine">My AC stopped working. Can someone come today?</p>
+      <p class="when">Missed call, closed</p><p class="bubble" id="closedBubble"></p></aside>
+  </div>
+  <section class="code"><div class="row"><h2>Your code</h2><button type="button" id="copy">Copy the code</button></div><p id="problem" role="status" aria-live="polite"></p><pre tabindex="0"><code id="code"></code></pre></section>
+  <section class="foot">
+    <h2>Put it in Twilio</h2>
+    <ol>
+      <li>Open a <a href="https://www.twilio.com">Twilio</a> account and buy a phone number that can take calls and texts.</li>
+      <li>In the Twilio Console, go to <b>Functions and Assets, Services</b> and create a service. Add a function named <code>/missed</code>, delete what is in it, and paste your code. Leave it on <b>Protected</b>. Press <b>Save</b>, then <b>Deploy All</b>.</li>
+      <li>Open your phone number’s settings. Set both <b>A call comes in</b> and <b>A message comes in</b> to <b>Function</b>, and choose your service and <code>/missed</code>.</li>
+      <li>Register the number for business texting (A2P 10DLC, or toll-free verification). Twilio blocks texts to US phones from numbers that are not registered. <a href="https://www.twilio.com/docs/api/errors/30034">Twilio explains it here</a>.</li>
+      <li>Call your number from another phone and don’t pick up. The text should arrive within seconds.</li>
+    </ol>
+    <p>Twilio charges you for the number, the minutes and the texts. This code is free.</p>
+    <h2>Want it done for you, with booking?</h2>
+    <p>I set up the whole thing, including the registration. It can also ask what is wrong, check the zip code and offer times from your calendar. <a href="https://atharbuilds.com/ringback-ai/">See how it works</a>.</p>
+    <p class="dim">What you type here stays in this page. MIT licensed, by <a href="https://atharbuilds.com">Athar Builds</a>. Not affiliated with Twilio.</p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
